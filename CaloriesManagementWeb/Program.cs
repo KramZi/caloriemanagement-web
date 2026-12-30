@@ -10,18 +10,6 @@ using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//builder.WebHost.ConfigureKestrel(options => {
-//	options.Listen(IPAddress.Any, 5000);
-
-//options.Listen(IPAddress.Any, 443, listenOptions => {
-//	try {
-//		listenOptions.UseHttps("/etc/ssl/certs/certificate.pfx", "Mo8vG&azMLAoKv");
-//	}
-//	catch (Exception ex) {
-//		Console.WriteLine($"Error loading HTTPS certificates: {ex.Message}");
-//	}
-//});
-//});
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
