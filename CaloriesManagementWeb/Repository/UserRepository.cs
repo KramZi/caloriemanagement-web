@@ -1,7 +1,6 @@
 ﻿using CaloriesManagementWeb.Data;
 using CaloriesManagementWeb.Interfaces;
 using CaloriesManagementWeb.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace CaloriesManagementWeb.Repository
 {

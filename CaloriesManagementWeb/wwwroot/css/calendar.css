@@ -1,15 +1,14 @@
 ﻿
-body {
-    font-family: sans-serif;
+.main-content {
+    font-family: Roboto;
+    font-size: 16px;
+    max-width: 720px;
+    padding: 24px 32px;
 }
 
 .calendar {
-    position: absolute;
     width: 280px;
-    left: 200px;
-    top: 50%;
-    top: 195px;
-    margin: -145px 0px 0px -140px;
+    margin-top: 16px;
     background: #fff;
     border-radius: 4px;
     overflow: hidden;
@@ -80,6 +79,12 @@ body {
 .ui-datepicker-calendar {
     width: 100%;
     text-align: center;
+    border-collapse: collapse;
+}
+
+.ui-datepicker-calendar td,
+.ui-datepicker-calendar th {
+    padding: 0;
 }
 
     .ui-datepicker-calendar thead tr th span {

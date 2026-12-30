@@ -1,17 +1,20 @@
 ﻿.main-content {
     font-family: Roboto;
     font-size: 16px;
-    position: fixed;
-    left: 270px;
+    max-width: 1250px;
+    padding: 24px 32px;
 }
 
-.header {
-    position: relative;
-    left: 300px;
+.header h1 {
+    font-size: 28px;
 }
 
 .content {
     font-size: 20px;
-    position: relative;
-    left: 10px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+.main-content hr {
+    margin: 20px 0;
 }

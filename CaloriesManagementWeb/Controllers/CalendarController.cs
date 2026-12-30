@@ -1,10 +1,9 @@
 ﻿using CaloriesManagementWeb.Helpers;
 using CaloriesManagementWeb.Interfaces;
 using CaloriesManagementWeb.Models;
-using CaloriesManagementWeb.Repository;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using System.Linq.Expressions;
 
 namespace CaloriesManagementWeb.Controllers
 {
@@ -55,6 +54,8 @@ namespace CaloriesManagementWeb.Controllers
         }
 
         [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         [Route("calendar/day/{date}")]
         public async Task<IActionResult> Day(int date, int gainedCalories, string submitButton)
         {

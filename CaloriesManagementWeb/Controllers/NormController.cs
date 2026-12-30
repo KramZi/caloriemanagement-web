@@ -1,5 +1,6 @@
 ﻿using CaloriesManagementWeb.Interfaces;
 using CaloriesManagementWeb.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -33,6 +34,8 @@ namespace CaloriesManagementWeb.Controllers
         }
 
         [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Index(float? dailyCalories)
         {
             User model;

@@ -1,8 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System.Net;
 using CaloriesManagementWeb.Models;
-using System.Diagnostics;
-using Microsoft.EntityFrameworkCore;
 
 namespace CaloriesManagementWeb.Data
 {

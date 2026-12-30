@@ -1,9 +1,9 @@
 ﻿using CaloriesManagementWeb.Data;
 using CaloriesManagementWeb.Models;
 using CaloriesManagementWeb.ViewModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace CaloriesManagementWeb.Controllers
 {
@@ -31,6 +31,7 @@ namespace CaloriesManagementWeb.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel loginViewModel)
         {
             if (!ModelState.IsValid) return View(loginViewModel);
@@ -39,22 +40,18 @@ namespace CaloriesManagementWeb.Controllers
 
             if (user != null)
             {
-                //User is found, check password
-                var passwordCheck = await _userManager.CheckPasswordAsync(user, loginViewModel.Password);
-                if (passwordCheck)
+                var result = await _signInManager.PasswordSignInAsync(user, loginViewModel.Password, false, true);
+                if (result.Succeeded)
                 {
-                    //Password correct, sign in
-                    var result = await _signInManager.PasswordSignInAsync(user, loginViewModel.Password, false, false);
-                    if (result.Succeeded)
-                    {
-                        return RedirectToAction("Index", "Home");
-                    }
+                    return RedirectToAction("Index", "Home");
                 }
-                //Password is incorrect
-                TempData["Error"] = "Wrong credentials. Please try again";
-                return View(loginViewModel);
+                if (result.IsLockedOut)
+                {
+                    TempData["Error"] = "Your account is locked due to too many failed attempts. Try again later";
+                    return View(loginViewModel);
+                }
             }
-            //User not found
+
             TempData["Error"] = "Wrong credentials. Please try again";
             return View(loginViewModel);
         }
@@ -67,6 +64,7 @@ namespace CaloriesManagementWeb.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel registerViewModel)
         {
             if (!ModelState.IsValid) return View(registerViewModel);
@@ -91,7 +89,9 @@ namespace CaloriesManagementWeb.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        [HttpGet]
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();

@@ -5,8 +5,6 @@ using CaloriesManagementWeb.Repository;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
-using System.Net;
 
 var builder = WebApplication.CreateBuilder(args);
 
